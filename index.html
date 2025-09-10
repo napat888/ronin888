@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ระบบสั่งของใช้</title>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007BFF;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        label, select, input {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 30px;
+            background-color: #e9f5ff;
+            padding: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>ระบบสั่งของใช้</h1>
+    <form id="orderForm">
+        <label for="item">เลือกของใช้:</label>
+        <select id="item" required>
+            <option value="" disabled selected>-- เลือกสินค้า --</option>
+            <option value="สบู่">สบู่</option>
+            <option value="แชมพู">แชมพู</option>
+            <option value="ยาสีฟัน">ยาสีฟัน</option>
+            <option value="กระดาษทิชชู่">กระดาษทิชชู่</option>
+        </select>
+
+        <label for="quantity">จำนวน:</label>
+        <input type="number" id="quantity" min="1" required>
+
+        <button type="submit">สั่งซื้อ</button>
+    </form>
+
+    <div class="result" id="result" style="display: none;"></div>
+
+    <script>
+        const form = document.getElementById('orderForm');
+        const result = document.getElementById('result');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const item = document.getElementById('item').value;
+            const quantity = document.getElementById('quantity').value;
+
+            if (item && quantity > 0) {
+                result.innerHTML = `<strong>คุณได้สั่งซื้อ:</strong> ${item} จำนวน ${quantity} ชิ้น`;
+                result.style.display = 'block';
+            } else {
+                result.innerHTML = "กรุณาเลือกสินค้าและใส่จำนวนให้ถูกต้อง";
+                result.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
